@@ -32,7 +32,7 @@ class DistributorController extends Controller
             'no_hp' => $request->no_hp
         ]);
 
-        return redirect()->route('distributor.index')
+        return redirect()->route('admin.distributor.index')
             ->with('success', 'Distributor berhasil ditambahkan');
     }
 
@@ -55,7 +55,7 @@ class DistributorController extends Controller
             'no_hp' => $request->no_hp
         ]);
 
-        return redirect()->route('distributor.index')
+        return redirect()->route('admin.distributor.index')
             ->with('success', 'Distributor berhasil diperbarui');
     }
 
@@ -63,7 +63,7 @@ class DistributorController extends Controller
     {
         $distributor->delete();
 
-        return redirect()->route('distributor.index')
+        return redirect()->route('admin.distributor.index')
             ->with('success', 'Distributor berhasil dihapus');
     }
 }

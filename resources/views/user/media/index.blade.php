@@ -57,14 +57,14 @@
 
                 <td>
 
-                    <a href="{{ route('media.edit',$item->id) }}"
+                    <a href="{{ route('admin.media.edit',$item->id) }}"
                         class="btn btn-warning btn-sm">
 
                         Edit
 
                     </a>
 
-                    <form action="{{ route('media.destroy',$item->id) }}"
+                    <form action="{{ route('admin.media.destroy',$item->id) }}"
                         method="POST"
                         style="display:inline;">
 

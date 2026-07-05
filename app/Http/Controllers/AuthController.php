@@ -24,9 +24,11 @@ class AuthController extends Controller
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
 
-            if (Auth::user()->role == 'admin') {
+            // ✅ Pengalihan sesuai peran (sesuai rute yang sudah kita buat)
+            if (Auth::user()->role === 'admin') {
                 return redirect()->route('admin.dashboard');
             }
+            // ✅ Sesuai nama rute user.dashboard di web.php
             return redirect()->route('user.dashboard');
         }
 
@@ -39,9 +41,10 @@ class AuthController extends Controller
         return view('admin.dashboard');
     }
 
-    // Dashboard Pengguna
+    // Dashboard Pengguna Biasa
     public function userDashboard()
     {
+        // ✅ Bisa juga pakai fungsi beranda dari MediaController, atau tampilan sendiri
         return view('user.dashboard');
     }
 
@@ -51,6 +54,7 @@ class AuthController extends Controller
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
+        // ✅ Kembali ke halaman utama
         return redirect()->route('beranda');
     }
 }

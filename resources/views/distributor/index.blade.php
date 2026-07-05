@@ -48,12 +48,12 @@
 
             <td>
 
-                <a href="{{ route('distributor.edit',$distributor->id) }}"
+                <a href="{{ route('admin.distributor.edit',$distributor->id) }}"
                    class="btn btn-warning btn-sm">
                     Edit
                 </a>
 
-                <form action="{{ route('distributor.destroy',$distributor->id) }}"
+                <form action="{{ route('admin.distributor.destroy',$distributor->id) }}"
                       method="POST"
                       style="display:inline">
 

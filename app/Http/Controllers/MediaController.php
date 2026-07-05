@@ -10,19 +10,33 @@ use Illuminate\Support\Facades\Storage;
 
 class MediaController extends Controller
 {
+    // ✅ Halaman Beranda / Dashboard User
+    public function beranda()
+    {
+        $media = Media::with(['category', 'distributor'])->latest()->get();
+        return view('user.dashboard', compact('media'));
+    }
+
+    // ✅ TAMBAHAN: Halaman Detail Media untuk Pengguna
+    public function show(string $id)
+    {
+        $media = Media::with(['category', 'distributor'])->findOrFail($id);
+        return view('user.media.detail', compact('media'));
+    }
+
+    // ✅ Daftar Media Admin
     public function index()
     {
         $media = Media::with('category','distributor')->get();
-
-        return view('media.index', compact('media'));
+        return view('admin.media.index', compact('media'));
     }
 
+    // ✅ Tambah Media
     public function create()
     {
         $categories = Category::all();
         $distributors = Distributor::all();
-
-        return view('media.create', compact('categories','distributors'));
+        return view('admin.media.create', compact('categories','distributors'));
     }
 
     public function store(Request $request)
@@ -36,7 +50,6 @@ class MediaController extends Controller
         ]);
 
         $gambar = null;
-
         if($request->hasFile('gambar')){
             $gambar = $request->file('gambar')->store('media','public');
         }
@@ -49,16 +62,16 @@ class MediaController extends Controller
             'gambar'=>$gambar
         ]);
 
-        return redirect()->route('media.index')
+        return redirect()->route('admin.media.index')
             ->with('success','Media berhasil ditambahkan');
     }
 
+    // ✅ Ubah Media
     public function edit(Media $medium)
     {
         $categories = Category::all();
         $distributors = Distributor::all();
-
-        return view('media.edit',[
+        return view('admin.media.edit',[
             'media'=>$medium,
             'categories'=>$categories,
             'distributors'=>$distributors
@@ -76,11 +89,9 @@ class MediaController extends Controller
         ]);
 
         if($request->hasFile('gambar')){
-
             if($medium->gambar){
                 Storage::disk('public')->delete($medium->gambar);
             }
-
             $medium->gambar = $request->file('gambar')->store('media','public');
         }
 
@@ -88,22 +99,21 @@ class MediaController extends Controller
         $medium->category_id = $request->category_id;
         $medium->distributor_id = $request->distributor_id;
         $medium->deskripsi = $request->deskripsi;
-
         $medium->save();
 
-        return redirect()->route('media.index')
+        return redirect()->route('admin.media.index')
             ->with('success','Media berhasil diperbarui');
     }
 
+    // ✅ Hapus Media
     public function destroy(Media $medium)
     {
         if($medium->gambar){
             Storage::disk('public')->delete($medium->gambar);
         }
-
         $medium->delete();
 
-        return redirect()->route('media.index')
+        return redirect()->route('admin.media.index')
             ->with('success','Media berhasil dihapus');
     }
 }

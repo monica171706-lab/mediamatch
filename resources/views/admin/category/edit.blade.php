@@ -6,7 +6,7 @@
 
     <h3>Edit Kategori</h3>
 
-    <form action="{{ route('category.update',$category->id) }}" method="POST">
+    <form action="{{ route('admin.category.update',$category->id) }}" method="POST">
 
         @csrf
         @method('PUT')
@@ -24,7 +24,7 @@
             Update
         </button>
 
-        <a href="{{ route('category.index') }}" class="btn btn-secondary">
+        <a href="{{ route('admin.category.index') }}" class="btn btn-secondary">
             Kembali
         </a>
 

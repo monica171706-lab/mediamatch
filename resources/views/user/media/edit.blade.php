@@ -6,7 +6,7 @@
 
     <h3>Edit Media</h3>
 
-    <form action="{{ route('media.update', $media->id) }}" method="POST" enctype="multipart/form-data">
+    <form action="{{ route('admin.media.update', $media->id) }}" method="POST" enctype="multipart/form-data">
 
         @csrf
         @method('PUT')

@@ -6,7 +6,7 @@
 
     <h3>Edit Distributor</h3>
 
-    <form action="{{ route('distributor.update',$distributor->id) }}" method="POST">
+    <form action="{{ route('admin.distributor.update',$distributor->id) }}" method="POST">
 
         @csrf
         @method('PUT')
@@ -41,7 +41,7 @@
             Update
         </button>
 
-        <a href="{{ route('distributor.index') }}" class="btn btn-secondary">
+        <a href="{{ route('admin.distributor.index') }}" class="btn btn-secondary">
             Kembali
         </a>
 
